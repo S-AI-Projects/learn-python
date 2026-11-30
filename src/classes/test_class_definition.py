@@ -44,3 +44,18 @@ def test_class_definition():
 
     assert greeter.say_hello() == 'Hello user'
     assert greeter.say_goodbye() == 'Goodbye user'
+
+    # Boundary: an empty string is a valid string value for the instance name.
+    empty_greeter = GreetingClass()
+    empty_greeter.name = ''
+    assert empty_greeter.say_hello() == 'Hello '
+    assert empty_greeter.say_goodbye() == 'Goodbye '
+
+    # Interior: a custom string can replace the default name on an instance.
+    custom_greeter = GreetingClass()
+    custom_greeter.name = 'Megha'
+    assert custom_greeter.say_hello() == 'Hello Megha'
+    assert custom_greeter.say_goodbye() == 'Goodbye Megha'
+
+    # Changing an instance name does not change the class-level default.
+    assert GreetingClass.name == 'user'
