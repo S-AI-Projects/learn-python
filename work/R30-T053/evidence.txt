@@ -1,0 +1,39 @@
+R30-T053: Generator Reference Comparison Evidence
+Python: 3.9.6 (default, May 22 2026, 11:13:45)  [Clang 21.0.0 (clang-2100.1.1.101)]
+pytest: 3.7.2
+Runner command: python3 work/R30-T053/check.py
+Focused test command: /Users/megha/learn-python/.venv/bin/python3 -m pytest -q /Users/megha/learn-python/src/additions/test_generators.py
+
+PYTEST OUTPUT
+...                                                                      [100%]
+3 passed in 0.01 seconds
+
+Pytest exit code: 0
+
+INDEPENDENT REFERENCE COMPARISON
+The oracle is the supplied four-value sequence. lottery() is run
+with randint mocked; actual yielded values are captured separately.
+Case 1: supplied=[1, 1, 1, 10] expected=[1, 1, 1, 10] actual=[1, 1, 1, 10] result=MATCH
+Case 2: supplied=[2, 2, 2, 11] expected=[2, 2, 2, 11] actual=[2, 2, 2, 11] result=MATCH
+Case 3: supplied=[3, 3, 3, 12] expected=[3, 3, 3, 12] actual=[3, 3, 3, 12] result=MATCH
+Case 4: supplied=[4, 4, 4, 13] expected=[4, 4, 4, 13] actual=[4, 4, 4, 13] result=MATCH
+Case 5: supplied=[5, 5, 5, 14] expected=[5, 5, 5, 14] actual=[5, 5, 5, 14] result=MATCH
+Case 6: supplied=[6, 6, 6, 15] expected=[6, 6, 6, 15] actual=[6, 6, 6, 15] result=MATCH
+Case 7: supplied=[7, 7, 7, 16] expected=[7, 7, 7, 16] actual=[7, 7, 7, 16] result=MATCH
+Case 8: supplied=[8, 8, 8, 17] expected=[8, 8, 8, 17] actual=[8, 8, 8, 17] result=MATCH
+Case 9: supplied=[9, 9, 9, 18] expected=[9, 9, 9, 18] actual=[9, 9, 9, 18] result=MATCH
+Case 10: supplied=[10, 10, 10, 20] expected=[10, 10, 10, 20] actual=[10, 10, 10, 20] result=MATCH
+Case 11: supplied=[1, 5, 10, 20] expected=[1, 5, 10, 20] actual=[1, 5, 10, 20] result=MATCH
+Case 12: supplied=[10, 5, 1, 10] expected=[10, 5, 1, 10] actual=[10, 5, 1, 10] result=MATCH
+Case 13: supplied=[2, 4, 6, 12] expected=[2, 4, 6, 12] actual=[2, 4, 6, 12] result=MATCH
+Case 14: supplied=[3, 6, 9, 15] expected=[3, 6, 9, 15] actual=[3, 6, 9, 15] result=MATCH
+Case 15: supplied=[4, 8, 10, 18] expected=[4, 8, 10, 18] actual=[4, 8, 10, 18] result=MATCH
+Case 16: supplied=[5, 1, 7, 19] expected=[5, 1, 7, 19] actual=[5, 1, 7, 19] result=MATCH
+Case 17: supplied=[6, 2, 8, 11] expected=[6, 2, 8, 11] actual=[6, 2, 8, 11] result=MATCH
+Case 18: supplied=[7, 3, 9, 13] expected=[7, 3, 9, 13] actual=[7, 3, 9, 13] result=MATCH
+Case 19: supplied=[8, 4, 10, 16] expected=[8, 4, 10, 16] actual=[8, 4, 10, 16] result=MATCH
+Case 20: supplied=[9, 2, 5, 17] expected=[9, 2, 5, 17] actual=[9, 2, 5, 17] result=MATCH
+
+Reference cases: 20
+Overall status: PASSED
+Overall exit code: 0
