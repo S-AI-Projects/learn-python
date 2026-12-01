@@ -36,3 +36,52 @@ def test_json():
     encoded_person_string = json.dumps(person_dictionary)
 
     assert encoded_person_string == json_string
+
+def test_json_repeatability_and_input_isolation():
+    """JSON serialization stays deterministic across independent inputs."""
+    import copy
+
+    original = {'first_name': 'John', 'last_name': 'Smith', 'age': 42}
+    original_before = copy.deepcopy(original)
+    expected_json = '{"first_name": "John", "last_name": "Smith", "age": 42}'
+
+    first_result = json.dumps(original)
+    second_result = json.dumps(original)
+
+    assert first_result == expected_json
+    assert second_result == expected_json
+    assert first_result == second_result
+    assert original == original_before
+
+    neighboring_input = {
+        'first_name': 'Jane',
+        'last_name': 'Doe',
+        'age': 27,
+        'city': 'Delhi',
+    }
+    neighboring_expected = (
+        '{"first_name": "Jane", "last_name": "Doe", '
+        '"age": 27, "city": "Delhi"}'
+    )
+    neighboring_json = json.dumps(neighboring_input)
+    assert neighboring_json == neighboring_expected
+    assert json.loads(neighboring_json) == neighboring_input
+
+    # Re-check the original after processing the neighboring input.
+    assert json.dumps(original) == expected_json
+    assert original == original_before
+
+
+def test_json_deterministic_reference_cases():
+    """Verify 100 independently specified JSON round-trip cases."""
+    cases = [
+        ({'value': number}, '{"value": ' + str(number) + '}')
+        for number in range(100)
+    ]
+
+    for value, expected_json in cases:
+        first = json.dumps(value)
+        second = json.dumps(value)
+        assert first == expected_json
+        assert second == expected_json
+        assert json.loads(first) == value
