@@ -1,0 +1,13 @@
+R30-T050: negative-slice boundary regression
+Python: 3.9.6 (default, May 22 2026, 11:13:45) 
+[Clang 21.0.0 (clang-2100.1.1.101)]
+Platform: macOS-27.2.1-arm64-arm-64bit
+Public inputs: test_list_type has no parameters; it demonstrates built-in list operations.
+Neighboring input: [4, 9, 16, 25]
+Independent expected output for [-3:]: [9, 16, 25]
+Mutation: neighboring_squares[-3:] changed to neighboring_squares[-2:]
+Original command: /Users/megha/learn-python/.venv/bin/python3 -m pytest -q src/data_types/test_lists.py
+.....                                                                    [100%]
+5 passed in 0.02 seconds
+
+Mutant detected: True
