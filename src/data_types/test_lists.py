@@ -30,6 +30,16 @@ def test_list_type():
     assert squares[-1] == 25
     assert squares[-3:] == [9, 16, 25]  # slicing returns a new list
 
+    # A neighboring input protects the negative-slice boundary.
+    neighboring_squares = [4, 9, 16, 25]
+    assert neighboring_squares[-3:] == [9, 16, 25]
+
+    # Fresh equivalent input must produce the same result without mutation.
+    fresh_neighboring_squares = [4, 9, 16, 25]
+    assert fresh_neighboring_squares[-3:] == [9, 16, 25]
+    assert neighboring_squares == [4, 9, 16, 25]
+
+
     # All slice operations return a new list containing the requested elements.
     # This means that the following slice returns a new (shallow) copy of
     # the list:
