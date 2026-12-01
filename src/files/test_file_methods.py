@@ -48,3 +48,75 @@ def test_file_methods():
 
     multi_line_file.close()
     binary_file.close()
+
+
+
+def test_file_seek_invariant_for_100_deterministic_cases():
+    """Check actual file-method behavior with 100 reproducible inputs."""
+    import io
+    import random
+    from unittest.mock import patch
+
+    text = "first line\nsecond line\nthird line"
+    rng = random.Random(54054)
+    alphabet = "012345789abcdef"
+
+    cases = ["0123456789abcdef"]
+    for _ in range(99):
+        prefix = "".join(rng.choice(alphabet) for _ in range(6))
+        suffix = "".join(rng.choice(alphabet) for _ in range(9))
+        cases.append(prefix + "6" + suffix)
+
+    class RecordingFile(io.StringIO):
+        def __init__(self, content):
+            super().__init__(content)
+            self.events = []
+
+        def seek(self, *args):
+            result = super().seek(*args)
+            self.events.append(("seek", args, result))
+            return result
+
+        def read(self, *args):
+            result = super().read(*args)
+            self.events.append(("read", args, result))
+            return result
+
+    def run_actual_test(content):
+        opened = {}
+
+        def fake_open(filename, mode="r"):
+            key = str(filename)
+            data = text if key.endswith("multi_line_file.txt") else content
+            stream = RecordingFile(data)
+            opened[key] = stream
+            return stream
+
+        with patch("builtins.open", side_effect=fake_open):
+            result = test_file_methods()
+
+        assert result is None
+        return opened["src/files/binary_file"].events
+
+    expected_trace = [
+        ("seek", (0,), 0),
+        ("seek", (6,), 6),
+        ("read", (1,), "6"),
+    ]
+
+    for content in cases:
+        assert len(content) == 16
+        first = run_actual_test(content)
+        second = run_actual_test(content)
+        assert first == expected_trace
+        assert second == first
+
+        # Neighboring supported offset: seek to byte/character 7.
+        neighbor = RecordingFile(content)
+        assert neighbor.seek(7) == 7
+        assert neighbor.read(1) == content[7]
+
+        repeated = RecordingFile(content)
+        assert repeated.seek(7) == 7
+        assert repeated.read(1) == content[7]
+        assert repeated.events == neighbor.events
